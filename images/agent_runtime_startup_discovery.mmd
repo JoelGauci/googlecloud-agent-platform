@@ -1,0 +1,11 @@
+sequenceDiagram
+    autonumber
+    participant Container as Agent Runtime Container
+    participant Registry as Agent Registry (API)
+    participant LLM as Vertex AI LLM
+
+    Container->>Registry: Request Registered Tools list (mcpServers.list)
+    Registry-->>Container: Return tools specifications JSON (e.g., legacy-dms, corporate-email)
+    note over Container: Parse specs & build function schemas dynamically
+    Container->>LLM: Register tool definitions as callable system functions
+    note over LLM: Model is now aware of tools and their parameters

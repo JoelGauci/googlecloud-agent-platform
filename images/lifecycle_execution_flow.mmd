@@ -1,0 +1,42 @@
+sequenceDiagram
+    autonumber
+    actor DevAdmin as Developer / Admin
+    actor User as End User
+    participant GE as Gemini Enterprise
+    participant Runtime as Agent Runtime
+    participant Ident as Agent Identity
+    participant Registry as Agent Registry
+    participant GW as Agent Gateway
+    participant IAP as IAP (REQUEST_AUTHZ)
+    participant MA as Model Armor (CONTENT_AUTHZ)
+    participant Tool as Customer VPC (MCP Server)
+
+    %% Phase A
+    note over DevAdmin, Registry: Phase A: Initialization & Discovery (At Startup)
+    DevAdmin->>Runtime: 1. Deploy agent code with identity enabled
+    Runtime->>Ident: 2. Bind SPIFFE cert & establish Agent Identity
+    Runtime->>Registry: 3. Discovery Query (mcpServers.list)
+    Registry-->>Runtime: 4. Return approved toolspecs & register tools
+
+    %% Phase B
+    note over User, Runtime: Phase B: Chat Execution (The User Turn)
+    User->>GE: 5. Send prompt: "Verify this taxpayer's income"
+    GE->>Runtime: 6. Model Decision: LLM triggers tool call
+    Runtime->>GW: 7. Proxy Routing: Route call via mTLS & PSC-I
+
+    %% Phase C
+    note over GW, Tool: Phase C: Security Enforcement (At the Gateway)
+    GW->>GW: 8. mTLS Validation: Terminate TLS & extract Agent Identity
+    GW->>Registry: 9. Registry Check: Verify target host is registered
+    GW->>IAP: 10. REQUEST_AUTHZ: Evaluate egress IAM & CEL conditions
+    GW->>MA: 11. CONTENT_AUTHZ: Scan prompt for injections & safety
+    GW->>Tool: 12. Private Egress: Route call to private VPC ILB
+
+    %% Phase D
+    note over Tool, GE: Phase D: Backend Execution & DLP (Response Sanitization)
+    Tool->>Tool: 13. Tool Execution: Process query and generate response
+    Tool-->>GW: 14. Response Streaming: Raw response payload with PII
+    GW->>MA: 15. DLP Redaction: Scan response & mask PII (SSN)
+    GW-->>Runtime: 16. Safe Return: Deliver sanitized response to Agent
+    Runtime-->>GE: Complete query with safe data
+    GE-->>User: Display safe, redacted taxpayer profile

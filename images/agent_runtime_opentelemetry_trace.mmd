@@ -1,0 +1,9 @@
+flowchart TD
+    Query[1. User Query Arrives] --> Runtime[2. Agent Runtime Loop]
+    subgraph SG ["Traced Spans via OpenTelemetry"]
+        Parse[Parse Prompt & System Instructions] --> Model[Vertex AI LLM Model Call]
+        Model --> GatewayCall[Tool Invocation through Agent Gateway]
+        GatewayCall --> ToolExec[VPC Tool / MCP Server execution]
+    end
+    Runtime --> Parse
+    ToolExec -->|Trace Data Exported| Trace[Google Cloud Trace Dashboard]

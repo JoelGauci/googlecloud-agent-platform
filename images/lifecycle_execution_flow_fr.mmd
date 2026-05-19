@@ -1,0 +1,42 @@
+sequenceDiagram
+    autonumber
+    actor DevAdmin as Développeur / Admin
+    actor User as Utilisateur Final
+    participant GE as Gemini Enterprise
+    participant Runtime as Agent Runtime
+    participant Ident as Agent Identity
+    participant Registry as Agent Registry
+    participant GW as Agent Gateway
+    participant IAP as IAP (REQUEST_AUTHZ)
+    participant MA as Model Armor (CONTENT_AUTHZ)
+    participant Tool as VPC Client (Serveur MCP)
+
+    %% Phase A
+    note over DevAdmin, Registry: Phase A : Initialisation & Découverte (Au démarrage)
+    DevAdmin->>Runtime: 1. Déployer le code avec identité activée
+    Runtime->>Ident: 2. Associer le cert SPIFFE & établir l'Agent Identity
+    Runtime->>Registry: 3. Interroger le registre (mcpServers.list)
+    Registry-->>Runtime: 4. Renvoyer les specs approuvées & enregistrer les fonctions
+
+    %% Phase B
+    note over User, Runtime: Phase B : Exécution d'un Échange (L'action utilisateur)
+    User->>GE: 5. Envoyer le prompt : "Vérifie le revenu de ce contribuable"
+    GE->>Runtime: 6. Décision du modèle : appel d'outil par le LLM
+    Runtime->>GW: 7. Routage proxy : acheminer l'appel via mTLS & PSC-I
+
+    %% Phase C
+    note over GW, Tool: Phase C : Application de la Sécurité (Sur la passerelle)
+    GW->>GW: 8. Validation mTLS : terminer le tunnel & extraire l'Agent Identity
+    GW->>Registry: 9. Contrôle conformité : vérifier que la cible est enregistrée
+    GW->>IAP: 10. REQUEST_AUTHZ : évaluer le rôle egress IAM & conditions CEL
+    GW->>MA: 11. CONTENT_AUTHZ : scanner le prompt contre les injections & RAI
+    GW->>Tool: 12. Egress Privé : acheminer l'appel vers l'ILB privé du VPC
+
+    %% Phase D
+    note over Tool, GE: Phase D : Exécution en aval & DLP (Masquage de la réponse)
+    Tool->>Tool: 13. Traitement outil : exécution et génération de données
+    Tool-->>GW: 14. Transit retour : réponse brute avec données sensibles (PII)
+    GW->>MA: 15. Masquage DLP : inspecter et caviarder le PII (SSN)
+    GW-->>Runtime: 16. Retour sécurisé : livrer la réponse désensibilisée à l'Agent
+    Runtime-->>GE: Finaliser la requête avec les données protégées
+    GE-->>User: Afficher le profil sécurisé et caviardé

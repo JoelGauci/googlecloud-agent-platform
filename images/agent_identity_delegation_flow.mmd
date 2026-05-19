@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    participant Agent as Agent Runtime (Agent Identity Principal)
+    participant IAM as Google Cloud IAM Service
+    participant SA as Service Account (agent-mcp-invoker)
+    participant Target as Egress Target (Cloud Run)
+
+    Agent->>IAM: Request OIDC ID Token impersonating target SA
+    note over IAM: Verify Agent Identity principal holds roles/iam.serviceAccountTokenCreator
+    alt Agent lacks token creation permissions
+        IAM-->>Agent: 403 Forbidden (Impersonation denied)
+    else Impersonation authorized
+        IAM->>SA: Generate short-lived OIDC ID Token
+        SA-->>IAM: Return ID Token (JWT signed by Google)
+        IAM-->>Agent: Deliver OIDC ID Token (JWT)
+    end
+    Agent->>Target: Send HTTP Request + "Authorization: Bearer <OIDC_JWT>"
+    note over Target: Validate Google signature & check roles/run.invoker for SA
+    Target-->>Agent: HTTP 200 OK (Process query)

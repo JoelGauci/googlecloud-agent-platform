@@ -1,0 +1,30 @@
+sequenceDiagram
+    autonumber
+    participant Runtime as Agent Runtime
+    participant AGW as Agent Gateway
+    participant IAP as Identity-Aware Proxy (REQUEST_AUTHZ)
+    participant MA as Model Armor (CONTENT_AUTHZ)
+    participant VPC as Customer VPC / Tool
+
+    Runtime->>AGW: HTTP POST Request (via mTLS)
+    note over AGW: Terminate TLS & extract SPIFFE Agent Identity
+    AGW->>IAP: Check Authorization (Identity + CEL conditions)
+    alt Identity is unauthorized or fails CEL condition
+        IAP-->>AGW: HTTP 403 Access Denied
+        AGW-->>Runtime: HTTP 403 Access Denied
+    else Authorized
+        IAP-->>AGW: HTTP 200 OK
+        AGW->>MA: Inspect Prompt Content (Injects & RAI scans)
+        alt Content violates safety filters
+            MA-->>AGW: Block Request / Flag safety violation
+            AGW-->>Runtime: HTTP 400 Bad Request (Safety block)
+        else Safe Content
+            MA-->>AGW: Content Approved
+            AGW->>VPC: Route private request (via PSC Network Attachment)
+            VPC-->>AGW: Tool Response Payload (Raw JSON data)
+            AGW->>MA: Scan Response (DLP Redaction / SDP filters)
+            note over MA: Identify & Redact PII / SSNs
+            MA-->>AGW: Return Masked / Sanitized Payload
+            AGW-->>Runtime: Sanitized Tool Response
+        end
+    end

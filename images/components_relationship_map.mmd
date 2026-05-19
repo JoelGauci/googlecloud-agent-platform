@@ -1,0 +1,34 @@
+classDiagram
+    class Agent_Runtime {
+        +Executes Agent Logic (ADK/Python)
+        +Discovers approved tools
+        +Establishes outbound mTLS
+    }
+    class Agent_Identity {
+        +SPIFFE Cert / mTLS Credential
+        +Individual Agent Principal
+        +Project-Wide PrincipalSet
+    }
+    class Agent_Gateway {
+        +Governed Access Path (Egress)
+        +PSC-Interface Network Attachment
+        +DNS Peering Engine
+    }
+    class Agent_Registry {
+        +Service Catalog (Google APIs)
+        +MCP Servers registry (Toolspecs)
+        +Granular IAM Resource Hierarchy
+    }
+    class Policies {
+        +IAP REQUEST_AUTHZ (IAM/ABAC)
+        +Model Armor CONTENT_AUTHZ (DLP/PII)
+        +CEL Conditions
+    }
+
+    Agent_Runtime "1" --> "1" Agent_Identity : Impersonates / Cryptographically represents
+    Agent_Runtime "1" --> "1" Agent_Registry : Queries tool list at startup
+    Agent_Runtime "1" --> "Egress Traffic" Agent_Gateway : Routes all outbound traffic to
+    Agent_Gateway "1" --> "1" Agent_Registry : Validates requested URL exists in
+    Agent_Gateway "1" --> "Evaluates" Policies : Invokes Service Extensions for
+    Policies "1" --> "Enforces" Agent_Identity : Checks permissions of specific principal
+    Policies "1" --> "Binds To" Agent_Registry : Attaches individual rules per resource

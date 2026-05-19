@@ -1,0 +1,9 @@
+graph TD
+    Runtime[Vertex AI Agent Runtime] -->|Egress Traffic| AGW[Agent Gateway]
+    subgraph Agent Platform Governance
+        AGW -->|1. REQUEST_AUTHZ| IAP[Identity-Aware Proxy]
+        AGW -->|2. CONTENT_AUTHZ| MA[Model Armor / DLP]
+    end
+    AGW -->|Private Egress via PSC-I| Attachment[Network Attachment]
+    Attachment -->|VPC Internal Routing| ILB[Internal Application LB]
+    ILB -->|Route to Tool| CloudRun[MCP Server / Tools]

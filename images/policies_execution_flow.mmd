@@ -1,0 +1,27 @@
+flowchart TD
+    Request[Agent Outbound Request] --> GW[Agent Gateway]
+    
+    subgraph SG1 ["Request Authorization Stage (REQUEST_AUTHZ)"]
+        GW --> IAP{IAP IAM Check}
+        IAP -->|Unauthorized| Block403[Block with HTTP 403]
+        IAP -->|Authorized| CEL{CEL Conditions Evaluated}
+        CEL -->|Fails Condition| Block403
+    end
+
+    subgraph SG2 ["Content Filtering Stage (CONTENT_AUTHZ)"]
+        CEL -->|Passes Condition| MA{Model Armor Shield}
+        MA -->|Prompt Injection or Jailbreak Detected| Block400[Block with HTTP 400]
+    end
+
+    MA -->|Safe Payload| Tool[Egress to VPC MCP Server / Tool]
+    
+    Tool --> Response[Raw Response Payload]
+    
+    subgraph SG3 ["Response Sanitization Stage (CONTENT_AUTHZ)"]
+        Response --> DLP{DLP Inspect Template}
+        DLP -->|PII / SSN Found| Redact[DLP Redact Template Masks PII]
+        DLP -->|No PII| Deliver[Deliver Raw Response]
+        Redact --> Deliver
+    end
+    
+    Deliver --> Runtime[Agent Runtime Container]

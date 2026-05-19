@@ -1,0 +1,18 @@
+graph TD
+    Project[Google Cloud Project] --> Location[Location / Region]
+    Location --> Registry[Agent Registry]
+    
+    subgraph Endpoints Tree
+        Registry --> Endpoints[endpoints/]
+        Endpoints --> EndA[Vertex AI Platform / aiplatform]
+        Endpoints --> EndB[Discovery Engine / search]
+    end
+
+    subgraph MCP Servers Tree
+        Registry --> MCPServers[mcpServers/]
+        MCPServers --> MCPA[legacy-dms]
+        MCPA --> SpecA[toolspec.json schema]
+        MCPA --> RouteA[Interface URL: https://dms.mcp...]
+        MCPServers --> MCPB[corporate-email]
+        MCPServers --> MCPC[income-verification]
+    end
