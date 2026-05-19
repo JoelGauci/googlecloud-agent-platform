@@ -38,7 +38,7 @@ Les agents d'IA doivent régulièrement appeler des outils en aval (tels que des
 Pour résoudre cela, la plateforme utilise le mécanisme d'**Impersonation Sécurisée** :
 1. **Compte de Service Cible :** Un compte de service dédié est créé (ex. `agent-mcp-invoker@<project-id>.iam.gserviceaccount.com`).
 2. **Droits de Création de Jetons :** Le principal d'identité de l'agent (Agent Identity) reçoit le rôle `roles/iam.serviceAccountTokenCreator` sur le projet ou le compte de service.
-3. **Génération de Jeton ID OIDC :** Lors de l'exécution, l'agent usurpe l'identité (impersonate) du compte de service cible pour générer des jetons OIDC temporaires à courte durée de vie.
+3. **Génération de Jeton ID OIDC :** Lors de l'exécusion, l'agent usurpe l'identité (impersonate) du compte de service cible pour générer des jetons OIDC temporaires à courte durée de vie.
 4. **Authentification en Aval :** Ce jeton OIDC est attaché à l'en-tête HTTP des requêtes. Les services cibles (comme Cloud Run) valident ce jeton, authentifiant ainsi l'appel sans que l'agent n'ait à stocker de clés statiques.
 
 ### Diagramme du Flux de Délégation d'Identité
@@ -48,7 +48,7 @@ Pour résoudre cela, la plateforme utilise le mécanisme d'**Impersonation Sécu
 <details>
 <summary>📊 Click to view raw Mermaid code / Cliquez pour voir le code Mermaid brut</summary>
 
-```mermaid
+```plaintext
 sequenceDiagram
     autonumber
     participant Agent as Agent Runtime (Principal Agent Identity)

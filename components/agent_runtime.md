@@ -17,7 +17,7 @@ During startup, the runtime interrogates the Agent Registry to map out what tool
 <details>
 <summary>📊 Click to view raw Mermaid code / Cliquez pour voir le code Mermaid brut</summary>
 
-```mermaid
+```plaintext
 sequenceDiagram
     autonumber
     participant Container as Agent Runtime Container
@@ -40,7 +40,7 @@ The Agent Runtime has built-in OpenTelemetry telemetry tracing. This diagram ill
 <details>
 <summary>📊 Click to view raw Mermaid code / Cliquez pour voir le code Mermaid brut</summary>
 
-```mermaid
+```plaintext
 flowchart TD
     Query[1. User Query Arrives] --> Runtime[2. Agent Runtime Loop]
     subgraph SG ["Traced Spans via OpenTelemetry"]

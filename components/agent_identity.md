@@ -48,7 +48,7 @@ To solve this, the platform uses **Secure Impersonation**:
 <details>
 <summary>📊 Click to view raw Mermaid code / Cliquez pour voir le code Mermaid brut</summary>
 
-```mermaid
+```plaintext
 sequenceDiagram
     autonumber
     participant Agent as Agent Runtime (Agent Identity Principal)

@@ -21,7 +21,7 @@ Ce schéma structurel montre comment la passerelle fait le pont entre l'environn
 <details>
 <summary>📊 Click to view raw Mermaid code / Cliquez pour voir le code Mermaid brut</summary>
 
-```mermaid
+```plaintext
 graph TD
     Runtime[Vertex AI Agent Runtime] -->|Flux Sortant / Egress| AGW[Agent Gateway]
     subgraph Gouvernance de la Plateforme d'Agents
@@ -42,12 +42,12 @@ Ce diagramme détaille pas à pas le traitement d'un appel sortant par la passer
 <details>
 <summary>📊 Click to view raw Mermaid code / Cliquez pour voir le code Mermaid brut</summary>
 
-```mermaid
+```plaintext
 sequenceDiagram
     autonumber
     participant Runtime as Agent Runtime
     participant AGW as Agent Gateway
-    participant IAP as Identity-Aware Proxy (REQUEST_AUTHZ)
+    participant IAP as IAP (REQUEST_AUTHZ)
     participant MA as Model Armor (CONTENT_AUTHZ)
     participant VPC as VPC Client / Outil
 

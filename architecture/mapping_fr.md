@@ -18,7 +18,7 @@ Le diagramme ci-dessous illustre les liaisons structurelles et les flux de trafi
 <details>
 <summary>📊 Click to view raw Mermaid code / Cliquez pour voir le code Mermaid brut</summary>
 
-```mermaid
+```plaintext
 classDiagram
     class Agent_Runtime {
         +Exécute la logique de l'agent (ADK/Python)
@@ -67,7 +67,7 @@ Le diagramme de séquence ci-dessous cartographie le flux chronologique de trait
 <details>
 <summary>📊 Click to view raw Mermaid code / Cliquez pour voir le code Mermaid brut</summary>
 
-```mermaid
+```plaintext
 sequenceDiagram
     autonumber
     actor DevAdmin as Développeur / Admin
@@ -117,7 +117,7 @@ sequenceDiagram
 
 ## Description Détaillée du Flux d'Interaction
 
-Retrouvez ci-dessous la description chronologique pas à pas des 16 étapes d'exécution présentées dans le diagramme visuel ci-dessus :
+Retrouvez ci-dessous la description chronologique pas à pas des 16 étapes d'exécutions présentées dans le diagramme visuel ci-dessus :
 
 ### Phase A : Initialisation & Découverte (Au démarrage)
 1. **Déploiement de l'agent :** Le développeur déploie le code ADK en Python sur l'**Agent Runtime** avec l'argument `--enable-agent-identity`.
@@ -128,7 +128,7 @@ Retrouvez ci-dessous la description chronologique pas à pas des 16 étapes d'ex
 ### Phase B : Exécution d'un Échange (L'action de l'utilisateur)
 5. **Saisie utilisateur :** Un utilisateur pose une question dans Gemini Enterprise : *"Vérifie le revenu déclaré de ce contribuable."*
 6. **Décision du modèle :** Le modèle Gemini LLM analyse la requête, détecte qu'il a besoin d'interroger un outil interne et génère une requête d'appel d'outil ciblant le service `income-verification`.
-7. **Routage proxy :** L'intercepteur réseau de l'agent runtime capture cet appel sortant. Étant configuré pour utiliser l'**Agent Gateway**, it achemine la requête en mTLS via une interface Private Service Connect (PSC).
+7. **Routage proxy :** L'intercepteur réseau de l'agent runtime capture cet appel sortant. Étant configuré pour utiliser l'**Agent Gateway**, il achemine la requête en mTLS via une interface Private Service Connect (PSC).
 
 ### Phase C : Application de la Sécurité (Au niveau de la passerelle)
 8. **Validation mTLS :** L'**Agent Gateway** reçoit la connexion, termine le tunnel TLS et extrait le jeton cryptographique **Agent Identity**.

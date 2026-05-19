@@ -18,7 +18,7 @@ The diagram below illustrates the structural links and traffic flows between com
 <details>
 <summary>📊 Click to view raw Mermaid code / Cliquez pour voir le code Mermaid brut</summary>
 
-```mermaid
+```plaintext
 classDiagram
     class Agent_Runtime {
         +Executes Agent Logic (ADK/Python)
@@ -67,7 +67,7 @@ The sequence diagram below maps the chronological execution flow of a single req
 <details>
 <summary>📊 Click to view raw Mermaid code / Cliquez pour voir le code Mermaid brut</summary>
 
-```mermaid
+```plaintext
 sequenceDiagram
     autonumber
     actor DevAdmin as Developer / Admin

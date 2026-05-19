@@ -15,7 +15,7 @@ Ce diagramme montre comment le trafic passe à travers les couches d'autorisatio
 <details>
 <summary>📊 Click to view raw Mermaid code / Cliquez pour voir le code Mermaid brut</summary>
 
-```mermaid
+```plaintext
 flowchart TD
     Request[Requête sortante de l'Agent] --> GW[Agent Gateway]
     

@@ -21,7 +21,7 @@ This structural map shows how the gateway bridges the Vertex AI execution enviro
 <details>
 <summary>📊 Click to view raw Mermaid code / Cliquez pour voir le code Mermaid brut</summary>
 
-```mermaid
+```plaintext
 graph TD
     Runtime[Vertex AI Agent Runtime] -->|Egress Traffic| AGW[Agent Gateway]
     subgraph Agent Platform Governance
@@ -42,7 +42,7 @@ This sequence diagram outlines how the gateway handles a single request, includi
 <details>
 <summary>📊 Click to view raw Mermaid code / Cliquez pour voir le code Mermaid brut</summary>
 
-```mermaid
+```plaintext
 sequenceDiagram
     autonumber
     participant Runtime as Agent Runtime

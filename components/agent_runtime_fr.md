@@ -17,7 +17,7 @@ Au démarrage, le runtime interroge l'Agent Registry pour cartographier les outi
 <details>
 <summary>📊 Click to view raw Mermaid code / Cliquez pour voir le code Mermaid brut</summary>
 
-```mermaid
+```plaintext
 sequenceDiagram
     autonumber
     participant Container as Conteneur Agent Runtime
@@ -40,7 +40,7 @@ L'Agent Runtime intègre une télémétrie native via OpenTelemetry. Ce diagramm
 <details>
 <summary>📊 Click to view raw Mermaid code / Cliquez pour voir le code Mermaid brut</summary>
 
-```mermaid
+```plaintext
 flowchart TD
     Query[1. Arrivée de la requête utilisateur] --> Runtime[2. Boucle d'exécution de l'Agent]
     subgraph SG ["Traced Spans via OpenTelemetry"]
@@ -81,7 +81,7 @@ Les agents s'exécutant dans le runtime sont isolés de manière sécurisée. C�
 
 ## Relations avec les autres composants
 
-* **Agent Identity :** Lorsqu'il est déployé avec l'option `--enable-agent-identity`, le runtime provisionne un compte de service unique / identifiant SPIFFE pour représenter l'agent. Les connexions mTLS établies par le runtime portent automatiquement cette identité.
+* **Agent Identity :** Lorsqu'il est déployé avec l'option `--enable-agent-identity`, le runtime provisionne un compte de service unique / identifiant SPIFFE pour représenter l'agent. Les connexions mTLS étabelles par le runtime portent automatiquement cette identité.
 * **Agent Gateway :** Tous les flux sortants du runtime sont transférés directement à l'Agent Gateway pour gouvernance.
 * **Agent Registry :** Sert de catalogue de démarrage dans lequel le runtime découvre les outils disponibles pour l'agent.
 * **Policies :** L'accès aux outils par le runtime est encadré par des politiques IAM (IAP) et de contenu (Model Armor) évaluées au niveau de la passerelle.

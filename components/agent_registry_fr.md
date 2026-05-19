@@ -15,7 +15,7 @@ L'Agent Registry est structuré de manière hiérarchique au sein de votre proje
 <details>
 <summary>📊 Click to view raw Mermaid code / Cliquez pour voir le code Mermaid brut</summary>
 
-```mermaid
+```plaintext
 graph TD
     Project[Projet Google Cloud] --> Location[Localisation / Région]
     Location --> Registry[Agent Registry]

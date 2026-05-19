@@ -15,7 +15,7 @@ This block diagram shows how traffic transits through the layered request-level 
 <details>
 <summary>📊 Click to view raw Mermaid code / Cliquez pour voir le code Mermaid brut</summary>
 
-```mermaid
+```plaintext
 flowchart TD
     Request[Agent Outbound Request] --> GW[Agent Gateway]
     
